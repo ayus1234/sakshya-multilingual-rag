@@ -2,13 +2,13 @@
 
 **Evidence-Aware Multilingual RAG for Reliable Indian-Language QA**
 
-When should a question answering system decline to answer? Sakshya compares four approaches on English and Hindi questions. Inspect the evidence behind an answer, switch modes on the same case and see how the choice changes accuracy and abstention.
+**Sakshya (साक्ष्य)** means *evidence*. The project explores when a question-answering system should answer and when it should abstain. It compares four approaches on English and Hindi questions. Inspect the evidence behind an answer, switch modes on the same case and see how the choice changes accuracy and abstention.
 
 [**Live demo on Vercel**](https://sakshya-multilingual-rag.vercel.app/) · [Study supplement](docs/Study_Supplement_Expanded.pdf) · [Notebook](experiments/RAG_Experiments_SemIII.ipynb) · [XQuAD results](dist/xquad_modes.csv) · [Synthetic results](dist/synthetic_modes.csv)
 
 ![Study explorer showing the reference answer and the cited XQuAD passage](screenshots/Sakshya.jpg)
 
-## Run the demo
+## Explore Sakshya
 
 [Open Sakshya](https://sakshya-multilingual-rag.vercel.app/) without signing in. The production site serves the prebuilt `dist/` directory from `main` using `vercel.json`. It supports saved answers, English and Hindi passage search and the results dashboard. Live model generation requires the separate local service.
 
@@ -81,7 +81,7 @@ sakshya-multilingual-rag/
     └── test_pipeline.py                  # Retrieval and abstention tests
 ```
 
-## System Architecture
+## Sakshya System Architecture
 
 ```mermaid
 flowchart TB
@@ -90,7 +90,7 @@ flowchart TB
     lab -->|Predictions and scores| files[("Study export")]
     files --> prep["prepare.py"]
   end
-  subgraph web["Browser application"]
+  subgraph web["Sakshya browser application"]
     prep --> saved[("Saved runs and metrics")]
     prep --> passages[("XQuAD passages")]
     saved --> explorer["Study explorer"]
@@ -120,7 +120,7 @@ flowchart TB
 
 The notebook evaluates the four approaches and exports predictions and scores. [prepare.py](prepare.py) reads the exported records, checks their keys against the audit files and builds the browser snapshots. The web interface reads those snapshots without loading a model. The dashed connection is available only when the local [Python service](server.py) starts with the model enabled.
 
-## Question Answering Workflow
+## How Sakshya Answers Questions
 
 ```mermaid
 flowchart TD
@@ -166,7 +166,7 @@ flowchart TD
 
 Retrieval modes abstain if no passages are returned. In evidence-aware mode, missing or out-of-set citations also trigger abstention. Invalid response schemas can cause execution errors, which are counted separately. The study used up to five passages for XQuAD and three for synthetic cases.
 
-## Results from 25 December 2026
+## Sakshya Study Results · 25 December 2026
 
 The preliminary study used ten XQuAD question pairs across English and Hindi, plus 100 synthetic cases. Each mode ran on the same 120 cases. Of 480 executions, 477 completed. Three Hindi XQuAD runs failed citation schema validation and remain in the scores.
 
@@ -193,7 +193,7 @@ On XQuAD, both modes cited an aligned passage in 14 cases. Citation hit was 14/1
 - [Runtime configuration](experiments/config.json) records the model revision, seed and sample IDs. [Errors](experiments/errors.csv) and the [manual review template](experiments/review.csv) support error analysis.
 - The dist folder includes the prebuilt application, response snapshot, passage index and CSV summaries. To rebuild the JS snapshots from the original study export, extract that export into a sibling directory named study and run python prepare.py from the repository root. Keep the original raw logs private.
 
-## Tests
+## Testing Sakshya
 
 ```sh
 python -m unittest discover tests
