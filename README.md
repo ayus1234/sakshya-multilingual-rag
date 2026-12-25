@@ -4,11 +4,15 @@
 
 When should a question answering system decline to answer? Sakshya compares four approaches on English and Hindi questions. Inspect the evidence behind an answer, switch modes on the same case and see how the choice changes accuracy and abstention.
 
-[Study supplement](docs/Study_Supplement_Expanded.pdf) · [Notebook](experiments/RAG_Experiments_SemIII.ipynb) · [XQuAD results](dist/xquad_modes.csv) · [Synthetic results](dist/synthetic_modes.csv)
+[**Live demo on Vercel**](https://sakshya-multilingual-rag.vercel.app/) · [Study supplement](docs/Study_Supplement_Expanded.pdf) · [Notebook](experiments/RAG_Experiments_SemIII.ipynb) · [XQuAD results](dist/xquad_modes.csv) · [Synthetic results](dist/synthetic_modes.csv)
 
 ![Study explorer showing the reference answer and the cited XQuAD passage](screenshots/Sakshya.jpg)
 
 ## Run the demo
+
+[Open Sakshya](https://sakshya-multilingual-rag.vercel.app/) without signing in. The production site serves the prebuilt `dist/` directory from `main` using `vercel.json`. It supports saved answers, English and Hindi passage search and the results dashboard. Live model generation requires the separate local service.
+
+### Run locally
 
 Open **dist/index.html** in a browser after downloading and extracting the repository. The saved study runs offline without an API key. To serve the same interface locally, use Python 3.11 or later.
 
@@ -16,7 +20,7 @@ Open **dist/index.html** in a browser after downloading and extracting the repos
 python server.py
 ```
 
-Open http://127.0.0.1:8080 in your browser. The [public Sakshya demo](https://sakshya-multilingual-rag.vercel.app/) opens without signing in. Explore saved answers, search English and Hindi passages and compare results.
+Open http://127.0.0.1:8080 in your browser.
 
 1. In **Study explorer**, compare LLM, same-language RAG, multilingual RAG and evidence-aware RAG for a single question. The 120 cases contain 480 saved predictions including failures.
 2. In **Ask & search**, search English and Hindi passages by keyword. The browser ranks passages using query term overlap weighted by inverse document frequency. The index includes titles and dataset questions. This search is separate from the evaluation retriever.
