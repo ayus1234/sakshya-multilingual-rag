@@ -28,15 +28,127 @@ Open http://127.0.0.1:8080 in your browser. The [private hosted preview](https:/
 
 All screenshots show the local browser preview. The recorded Navira response illustrates a case where the evidence did not contain the requested code.
 
-## System architecture
+## 📁 Project Structure
 
-![Study inputs, offline evaluation, saved data, browser interface and optional local service](docs/architecture.png)
+```text
+sakshya-multilingual-rag/
+├── .gitignore                            # Local logs, secrets and caches
+├── README.md                             # Setup, evaluation and diagrams
+├── dist/                                 # Browser interface and study data
+│   ├── app.js                            # Question filters, search and charts
+│   ├── docs.js                           # Bilingual XQuAD passage index
+│   ├── index.html                        # Application entry point and styles
+│   ├── rows.js                           # 480 recorded predictions
+│   ├── synthetic_condition.csv           # Scores by evidence condition
+│   ├── synthetic_language.csv            # Synthetic results by language
+│   ├── synthetic_modes.csv               # Synthetic results by mode
+│   ├── tables.js                         # Five dashboard summary tables
+│   ├── xquad_language.csv                # XQuAD scores by language
+│   └── xquad_modes.csv                   # XQuAD scores by mode
+├── docs/                                 # Study figures and documentation
+│   ├── Study_Supplement_Expanded.pdf     # Results and four application views
+│   ├── architecture.dot                  # Original architecture drawing source
+│   ├── architecture.png                  # Original architecture figure
+│   ├── comparison.png                    # Notebook performance comparison
+│   ├── workflow.dot                      # Original workflow drawing source
+│   └── workflow.png                      # Original workflow figure
+├── experiments/                          # Research inputs and evaluation
+│   ├── RAG_Experiments_SemIII.ipynb      # Colab study and scoring code
+│   ├── RAG_Project.zip                   # Original notebook input archive
+│   ├── config.json                       # Model revision, seed and sample IDs
+│   ├── errors.csv                        # Three failed XQuAD runs
+│   └── review.csv                        # Manual review template
+├── prepare.py                            # Build browser data from study exports
+├── requirements.txt                      # Local inference dependencies
+├── screenshots/                          # Application screenshots
+│   ├── Abstention.jpg                    # Insufficient evidence example
+│   ├── Hindi_Search.jpg                  # Hindi keyword search
+│   ├── Metrics.jpg                       # Results dashboard
+│   └── Sakshya.jpg                       # Study explorer and citations
+├── server.py                             # Local web server and inference API
+├── src/                                  # Retrieval and generation code
+│   ├── live_adapter.py                   # Gemini adapter and E5 retrieval
+│   ├── local_adapter.py                  # Local Qwen generation and verification
+│   └── pipeline.py                       # Mode routing and evidence checks
+└── tests/                                # Offline checks
+    ├── test_app.py                       # Snapshot and mock inference tests
+    ├── test_live_adapter.py              # Adapter response checks
+    └── test_pipeline.py                  # Retrieval and abstention tests
+```
+
+## System Architecture
+
+```mermaid
+flowchart TB
+  subgraph study["Offline evaluation"]
+    data[("XQuAD and synthetic cases")] --> lab["Colab notebook"]
+    lab -->|Predictions and scores| files[("Study export")]
+    files --> prep["prepare.py"]
+  end
+  subgraph web["Browser application"]
+    prep --> saved[("Saved runs and metrics")]
+    prep --> passages[("XQuAD passages")]
+    saved --> explorer["Study explorer"]
+    saved --> dashboard["Results dashboard"]
+    passages --> search["Keyword search"]
+    ui["Sakshya"] --> explorer
+    ui --> dashboard
+    ui --> ask["Ask and search"]
+    ask --> search
+  end
+  subgraph local["Optional local inference"]
+    api["server.py"] --> core["pipeline.py"]
+    core -->|Retrieval modes| e5["Multilingual E5"]
+    e5 -->|Ranked passages| model["Qwen2.5 via LocalAdapter"]
+    core -->|LLM only| model
+    passages --> e5
+    model --> response["Answer or abstention"]
+  end
+  ask -.->|Local model enabled| api
+  classDef store fill:#106653,color:#fff,stroke:#47caab
+  classDef service fill:#204979,color:#fff,stroke:#77a9e1
+  classDef ai fill:#62418c,color:#fff,stroke:#c19ee6
+  class data,files,saved,passages store
+  class lab,prep,api,core,ui service
+  class e5,model ai
+```
 
 The notebook evaluates the four approaches and exports predictions and scores. [prepare.py](prepare.py) reads the exported records, checks their keys against the audit files and builds the browser snapshots. The web interface reads those snapshots without loading a model. The dashed connection is available only when the local [Python service](server.py) starts with the model enabled.
 
-## Question answering workflow
+## Question Answering Workflow
 
-![Evidence-aware workflow from retrieval to a cited answer or abstention](docs/workflow.png)
+```mermaid
+flowchart TD
+  q(["English or Hindi question"]) --> mode{"Which mode?"}
+  mode -->|LLM| plain["Generate without retrieval"]
+  mode -->|RAG| same["Same-language passages"]
+  mode -->|Multilingual or evidence-aware| both["English and Hindi passages"]
+  same --> rank["Rank passages with E5"]
+  both --> rank
+  rank --> found{"Any passages?"}
+  found -->|No| stop(["Abstain"])
+  found -->|Yes| guard{"Evidence-aware mode?"}
+  guard -->|No| direct["Generate from retrieved passages"]
+  subgraph checks["Evidence checks"]
+    assess{"Relevant, sufficient and consistent?"}
+    assess -->|Yes| draft["Generate from selected passages"]
+    draft --> valid{"Answer with valid citation IDs?"}
+    valid -->|Yes| verify{"Supported and on topic?"}
+  end
+  guard -->|Yes| assess
+  assess -->|No| stop
+  valid -->|No| stop
+  verify -->|No| stop
+  verify -->|Yes| cited(["Return cited answer"])
+  plain --> result(["Return model response"])
+  direct --> result
+  classDef check fill:#263d62,color:#fff,stroke:#82abdf
+  classDef ok fill:#106653,color:#fff,stroke:#47caab
+  classDef warn fill:#933716,color:#fff,stroke:#ffad77
+  class mode,found,guard,assess,valid,verify check
+  class result,cited ok
+  class stop warn
+```
 
 [The pipeline](src/pipeline.py) routes questions according to the selected mode.
 
@@ -48,8 +160,6 @@ The notebook evaluates the four approaches and exports predictions and scores. [
 | Evidence-aware | Selected relevant passages from both languages | Check sufficiency and conflicts, then validate citations and verify the answer. |
 
 Retrieval modes abstain if no passages are returned. In evidence-aware mode, missing or out-of-set citations also trigger abstention. Invalid response schemas can cause execution errors, which are counted separately. The study used up to five passages for XQuAD and three for synthetic cases.
-
-[Architecture diagram source](docs/architecture.dot) · [Workflow diagram source](docs/workflow.dot)
 
 ## Results from 25 December 2026
 
