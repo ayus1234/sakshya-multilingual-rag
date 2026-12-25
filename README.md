@@ -16,7 +16,7 @@ Open **dist/index.html** in a browser after downloading and extracting the repos
 python server.py
 ```
 
-Open http://127.0.0.1:8080 in your browser. The [public Sakshya demo](https://sakshya-rag-lab-008885.amberbag4096.chatgpt.site) opens without signing in. Explore saved answers, search English and Hindi passages and compare results.
+Open http://127.0.0.1:8080 in your browser. The [public Sakshya demo](https://sakshya-multilingual-rag.vercel.app/) opens without signing in. Explore saved answers, search English and Hindi passages and compare results.
 
 1. In **Study explorer**, compare LLM, same-language RAG, multilingual RAG and evidence-aware RAG for a single question. The 120 cases contain 480 saved predictions including failures.
 2. In **Ask & search**, search English and Hindi passages by keyword. The browser ranks passages using query term overlap weighted by inverse document frequency. The index includes titles and dataset questions. This search is separate from the evaluation retriever.
@@ -33,6 +33,7 @@ All screenshots show the local browser preview. The recorded Navira response ill
 ```text
 sakshya-multilingual-rag/
 ├── .gitignore                            # Local logs, secrets and caches
+├── vercel.json                           # Publish the prebuilt dist folder on Vercel
 ├── README.md                             # Setup, evaluation and diagrams
 ├── dist/                                 # Browser interface and study data
 │   ├── app.js                            # Question filters, search and charts
