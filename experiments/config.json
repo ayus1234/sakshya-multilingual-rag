@@ -1,0 +1,42 @@
+{
+  "scoring": "December 19 original rules",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "encoder": "intfloat/multilingual-e5-small",
+  "seed": 2026,
+  "modes": [
+    "llm",
+    "rag",
+    "multilingual",
+    "evidence"
+  ],
+  "development": [
+    "570d47b8b3d812140066d62e",
+    "57273f9d708984140094db51"
+  ],
+  "evaluation": [
+    "570967c4ed30961900e840bd",
+    "570d47b8b3d812140066d62f",
+    "5726534d708984140094c270",
+    "57273f9d708984140094db53",
+    "57290b21af94a219006a9fd2",
+    "572fc8a904bcaa1900d76d22",
+    "572ff932a23a5019007fcbd7",
+    "5730b9852461fd1900a9cff9",
+    "5733834ed058e614000b5c29",
+    "5737821cc3c5551400e51f19"
+  ],
+  "xquad_k": 5,
+  "synthetic_k": 3,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "sentence-transformers": "5.7.0",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0"
+  },
+  "inputs": "0479fd5f349e133fb35537950ef061d72e6c6d386a939e8d3fb600978d7b88b9",
+  "platform": "Colab",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "gpu": "Tesla T4",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+}

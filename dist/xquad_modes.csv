@@ -1,0 +1,5 @@
+mode,n,errors,coverage,em,token_f1,hit,bilingual_hit,citation_hit,abstentions,seconds_mean
+llm,20,0,100.0,5.0,8.31,,,,0,1.97
+rag,20,1,95.0,25.0,37.81,100.0,100.0,84.21,0,15.28
+multilingual,20,2,90.0,25.0,42.14,100.0,100.0,77.78,0,14.35
+evidence,20,0,75.0,20.0,36.22,100.0,100.0,93.33,5,10.15

@@ -1,0 +1,9 @@
+lang,mode,n,errors,coverage,correct,answerable_accuracy,correct_abstention,abstentions,false_abstentions,correct_count,seconds_mean
+en,llm,50,0,100.0,0.0,0.0,0.0,0,0,0,2.74
+en,rag,50,0,100.0,12.0,20.0,0.0,0,0,6,1.36
+en,multilingual,50,0,100.0,38.0,63.33,0.0,0,0,19,1.44
+en,evidence,50,0,82.0,52.0,56.67,45.0,9,0,26,3.17
+hi,llm,50,0,100.0,0.0,0.0,0.0,0,0,0,1.15
+hi,rag,50,0,100.0,6.0,10.0,0.0,0,0,3,2.3
+hi,multilingual,50,0,100.0,26.0,43.33,0.0,0,0,13,2.29
+hi,evidence,50,0,86.0,16.0,13.33,20.0,7,3,8,5.53

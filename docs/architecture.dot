@@ -1,0 +1,19 @@
+digraph Architecture {
+graph [bgcolor="#f7fafc", pad=0.35, nodesep=0.36, ranksep=0.48]
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,color="#b6ccda",fillcolor="white",fontcolor="#143049",margin="0.22,0.15"]
+edge [color="#587890",arrowsize=0.68]
+data [label="Study inputs\nXQuAD + synthetic cases"]
+lab [label="Colab notebook\nFour modes · scoring"]
+snapshot [label="Study export\nPredictions + metrics"]
+build [label="prepare.py + CSV summaries"]
+ui [label="Sakshya web interface\nStudy explorer · Search · Results",fillcolor="#11314d",fontcolor="white"]
+saved [label="Saved study\nrows.js + tables.js"]
+search [label="Keyword search\nXQuAD index in docs.js"]
+api [label="Optional local API\nserver.py · /api/ask",fillcolor="#def4ec"]
+model [label="Python pipeline\nMultilingual E5 + Qwen2.5",fillcolor="#def4ec"]
+data -> lab -> snapshot -> build -> saved -> ui
+build -> search -> ui
+model -> api [dir=both]
+api -> ui [dir=both,style=dashed]
+{rank=same;saved;search;api}
+}

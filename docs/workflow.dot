@@ -1,0 +1,20 @@
+digraph Flow {
+graph [bgcolor="#f7fafc", pad=0.32, nodesep=0.45, ranksep=0.30]
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,color="#b6ccda",fillcolor="white",fontcolor="#143049",margin="0.22,0.13"]
+edge [fontname="DejaVu Sans",fontsize=10,color="#587890",fontcolor="#33546b",arrowsize=0.65]
+q [label="English or Hindi question",fillcolor="#11314d",fontcolor="white"]
+retrieve [label="Rank multilingual passages with E5"]
+assess [label="Is the selected evidence sufficient\nand free of conflicts?",fillcolor="#e2eefb"]
+generate [label="Draft an answer with Qwen2.5"]
+check [label="Are the cited IDs valid and does the\nevidence support the answer?",fillcolor="#e2eefb"]
+stop [label="Abstain",fillcolor="#ffe9ce"]
+answer [label="Return answer and citations",fillcolor="#cef2e7"]
+q -> retrieve -> assess
+assess -> generate [label=" Yes"]
+assess -> stop [label=" No"]
+generate -> check [label=" Answer"]
+generate -> stop [label=" Model abstains"]
+check -> answer [label=" Yes"]
+check -> stop [label=" No"]
+{rank=same;answer;stop}
+}
