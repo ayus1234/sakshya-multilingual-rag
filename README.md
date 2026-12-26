@@ -4,7 +4,7 @@
 
 **Sakshya (साक्ष्य)** means *evidence*. The project explores when a question-answering system should answer and when it should abstain. It compares four approaches on English and Hindi questions. Inspect the evidence behind an answer, switch modes on the same case and see how the choice changes accuracy and abstention.
 
-[**Live demo on Vercel**](https://sakshya-multilingual-rag.vercel.app/) · [Study supplement](docs/Study_Supplement_Expanded.pdf) · [Notebook](experiments/RAG_Experiments_SemIII.ipynb) · [XQuAD results](dist/xquad_modes.csv) · [Synthetic results](dist/synthetic_modes.csv)
+[**Live demo on Vercel**](https://sakshya-multilingual-rag.vercel.app/) · [Study supplement](docs/Study_Supplement_Expanded.pdf) · [Notebook](experiments/SAKSHYA_RAG_Experiments.ipynb) · [XQuAD results](dist/xquad_modes.csv) · [Synthetic results](dist/synthetic_modes.csv)
 
 ![Study explorer showing the reference answer and the cited XQuAD passage](screenshots/Sakshya.jpg)
 
@@ -58,7 +58,7 @@ sakshya-multilingual-rag/
 │   ├── workflow.dot                      # Original workflow drawing source
 │   └── workflow.png                      # Original workflow figure
 ├── experiments/                          # Research inputs and evaluation
-│   ├── RAG_Experiments_SemIII.ipynb      # Colab study and scoring code
+│   ├── SAKSHYA_RAG_Experiments.ipynb      # Colab study and scoring code
 │   ├── RAG_Project.zip                   # Original notebook input archive
 │   ├── config.json                       # Model revision, seed and sample IDs
 │   ├── errors.csv                        # Three failed XQuAD runs
@@ -189,7 +189,7 @@ On XQuAD, both modes cited an aligned passage in 14 cases. Citation hit was 14/1
 
 ## Reproduce or inspect the study
 
-- The [Colab notebook](experiments/RAG_Experiments_SemIII.ipynb) retains the study code. Execution outputs and session metadata were cleared for distribution. Supply the unchanged [input archive](experiments/RAG_Project.zip) when prompted. The notebook checks its SHA-256 digest before extracting it.
+- The [Colab notebook](experiments/SAKSHYA_RAG_Experiments.ipynb) retains the study code. Execution outputs and session metadata were cleared for distribution. Supply the unchanged [input archive](experiments/RAG_Project.zip) when prompted. The notebook checks its SHA-256 digest before extracting it.
 - [Runtime configuration](experiments/config.json) records the model revision, seed and sample IDs. [Errors](experiments/errors.csv) and the [manual review template](experiments/review.csv) support error analysis.
 - The dist folder includes the prebuilt application, response snapshot, passage index and CSV summaries. To rebuild the JS snapshots from the original study export, extract that export into a sibling directory named study and run python prepare.py from the repository root. Keep the original raw logs private.
 
